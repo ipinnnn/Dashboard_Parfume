@@ -18,4 +18,4 @@ Dataset bersumber dari file `parfum_bersih.csv` yang dimuat ke dalam aplikasi me
 ## Link Deployment
 
 - **Repository GitHub**: https://github.com/ipinnnn/Dashboard_Parfume
-- **Aplikasi Vercel**: https://dashboard-parfume.vercel.app (sesuaikan jika nama proyek di Vercel berbeda)
+- **Aplikasi Vercel**: https://dashboardparfume.vercel.app
