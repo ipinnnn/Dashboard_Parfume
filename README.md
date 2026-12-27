@@ -19,3 +19,4 @@ Dataset bersumber dari file `parfum_bersih.csv` yang dimuat ke dalam aplikasi me
 
 - **Repository GitHub**: https://github.com/ipinnnn/Dashboard_Parfume
 - **Aplikasi Vercel**: https://dashboardparfume.vercel.app
+- **Dataset Kaggle**: https://www.kaggle.com/datasets/zhafrankuncoro/indonesian-parfume
