@@ -1,4 +1,4 @@
-# ParfumIndex — Dashboard Analisis Pasar Parfum Indonesia
+# Parfum Dashboard Analisis Pasar Parfum Indonesia
 
 Dashboard web interaktif untuk mengeksplorasi, membandingkan, dan menyaring data katalog parfum berdasarkan kategori, tema gender, rentang harga, serta catatan aroma. Tujuannya membantu pengguna melihat pola pasar secara cepat melalui grafik dan tabel katalog yang dapat dicari serta diekspor ke CSV.
 
