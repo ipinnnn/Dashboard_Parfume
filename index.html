@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis Pasar Parfum Indonesia — Dashboard Interaktif</title>
+  <meta name="description" content="Dashboard interaktif glassmorphism glossy untuk menganalisis 1.064 produk parfum dari 134 brand dengan animasi step-by-step, kurva spline halus, diagram pie 3D glossy, dan tema dinamis per gender." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body>
+  <!-- Layered Crossfade Glossy Theme Backdrops + Floating Ambient Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="theme-backdrop bg-default"></div>
+    <div class="theme-backdrop bg-unisex"></div>
+    <div class="theme-backdrop bg-pria"></div>
+    <div class="theme-backdrop bg-wanita"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="glass-shell">
+    <!-- Left Frosted Sidebar -->
+    <aside class="sidebar" aria-label="Navigasi Dashboard">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6v3H9z" />
+              <path d="M10 6v2.5A6.5 6.5 0 0 0 5.5 14.5v2A4.5 4.5 0 0 0 10 21h4a4.5 4.5 0 0 0 4.5-4.5v-2A6.5 6.5 0 0 0 14 8.5V6" />
+            </svg>
+          </div>
+          <div class="brand-text-wrap">
+            <div class="brand-name">Parfum</div>
+            <div class="brand-tag">Analytics Studio</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="sidebarNav" aria-label="Bagian Dashboard">
+          <a href="#ringkasan" class="nav-item active" data-section="ringkasan" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+            <span>Ringkasan</span>
+          </a>
+          <a href="#visualisasi" class="nav-item" data-section="visualisasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="M7 16v-5" /><path d="M12 16V8" /><path d="M17 16v-3" /></svg>
+            <span>Visualisasi</span>
+          </a>
+          <a href="#insight" class="nav-item" data-section="insight">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" /></svg>
+            <span>Notes &amp; KPI</span>
+          </a>
+          <a href="#katalog" class="nav-item" data-section="katalog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18" /><path d="M9 10v10" /></svg>
+            <span>Katalog Data</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="dataset-avatar" aria-hidden="true">HRMN</div>
+        <div class="sidebar-footer-meta">
+          <strong>parfum_bersih.csv</strong>
+          <span>1.064 SKU dari 134 Brand</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Column -->
+    <main class="main-content" id="topRingkasan">
+      <div id="ringkasan" class="section-anchor" aria-hidden="true"></div>
+
+      <!-- Compact Mobile Navigation Bar -->
+      <div class="mobile-bar">
+        <div class="mobile-bar-top">
+          <div class="mobile-brand-group">
+            <div class="brand-mark brand-mark-sm" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z" /><path d="M10 6v2.5A6.5 6.5 0 0 0 5.5 14.5v2A4.5 4.5 0 0 0 10 21h4a4.5 4.5 0 0 0 4.5-4.5v-2A6.5 6.5 0 0 0 14 8.5V6" /></svg>
+            </div>
+            <div class="brand-text-wrap">
+              <div class="brand-name brand-name-sm">Parfum</div>
+              <div class="brand-tag">parfum_bersih.csv</div>
+            </div>
+          </div>
+          <span class="tag tag-dark" id="mobileThemeBadge">1.064 SKU</span>
+        </div>
+        <nav class="mobile-nav-scroll" id="mobileNav" aria-label="Navigasi Mobile">
+          <a href="#ringkasan" class="mobile-chip active" data-section="ringkasan" aria-current="page">Ringkasan</a>
+          <a href="#visualisasi" class="mobile-chip" data-section="visualisasi">Visualisasi</a>
+          <a href="#insight" class="mobile-chip" data-section="insight">Notes &amp; KPI</a>
+          <a href="#katalog" class="mobile-chip" data-section="katalog">Katalog Data</a>
+        </nav>
+      </div>
+
+      <!-- Top Header -->
+      <header class="topbar reveal-item" style="--delay: 0ms;">
+        <div class="page-title-block">
+          <h1>Analisis Pasar Parfum Indonesia</h1>
+          <p class="page-subtitle">Eksplorasi harga, konsentrasi, aroma, dan komposisi 1.064 produk parfum lokal &amp; niche</p>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="stat-pill" title="Median harga pada dataset aktif">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="pill-prefix">Median:</span>
+            <strong id="headerMedianVal">Rp229 rb</strong>
+          </div>
+
+          <div class="search-pill">
+            <span class="search-icon-btn" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            </span>
+            <input id="searchInput" type="search" placeholder="Cari parfum, brand, atau notes…" autocomplete="off" aria-label="Cari parfum, brand, atau notes" />
+            <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Hapus pencarian" title="Hapus pencarian">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
+          </div>
+
+          <button id="resetAllBtn" class="reset-badge-btn is-idle" type="button" title="Reset semua filter ke awal">
+            <span>Reset</span>
+            <span class="count-badge" id="activeCountBadge">1.064</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global Segmented Filter Strip (1 Baris di Mode Desktop: Konsentrasi • Gender • Situasi) -->
+      <section class="filter-bar filter-bar-single reveal-item" style="--delay: 60ms;" aria-label="Filter Dataset">
+        <div class="filter-group">
+          <span class="filter-label">Konsentrasi</span>
+          <div class="seg-pills" id="filterConcentrate" role="group" aria-label="Filter Konsentrasi">
+            <button type="button" class="seg-btn active" data-val="ALL" aria-pressed="true">Semua</button>
+            <button type="button" class="seg-btn" data-val="EDP" aria-pressed="false">EDP</button>
+            <button type="button" class="seg-btn" data-val="XDP" aria-pressed="false">XDP</button>
+            <button type="button" class="seg-btn" data-val="EDT" aria-pressed="false">EDT</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Gender</span>
+          <div class="seg-pills" id="filterGender" role="group" aria-label="Filter Gender dan Tema">
+            <button type="button" class="seg-btn active" data-val="ALL" aria-pressed="true">
+              <span class="theme-dot dot-default" aria-hidden="true"></span>Semua
+            </button>
+            <button type="button" class="seg-btn" data-val="Unisex" aria-pressed="false">
+              <span class="theme-dot dot-unisex" aria-hidden="true"></span>Unisex
+            </button>
+            <button type="button" class="seg-btn" data-val="Wanita" aria-pressed="false">
+              <span class="theme-dot dot-wanita" aria-hidden="true"></span>Wanita
+            </button>
+            <button type="button" class="seg-btn" data-val="Pria" aria-pressed="false">
+              <span class="theme-dot dot-pria" aria-hidden="true"></span>Pria
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Situasi</span>
+          <div class="seg-pills" id="filterSituation" role="group" aria-label="Filter Situasi">
+            <button type="button" class="seg-btn active" data-val="ALL" aria-pressed="true">Semua</button>
+            <button type="button" class="seg-btn" data-val="Siang" aria-pressed="false">Siang</button>
+            <button type="button" class="seg-btn" data-val="Serbaguna" aria-pressed="false">Serbaguna</button>
+            <button type="button" class="seg-btn" data-val="Malam" aria-pressed="false">Malam</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROW 1: Three Custom Glossy Animated Visualizations -->
+      <section class="bento-top" id="visualisasi" aria-label="Visualisasi Utama">
+        <!-- 1. TOP 10 BRAND (Step-by-step Name + Bar Left-to-Right) -->
+        <article class="card card-glass card-top-fixed reveal-item" style="--delay: 120ms;">
+          <div class="card-head">
+            <div class="card-head-row">
+              <h2 class="card-title">Perbandingan Top 10 Brand</h2>
+              <div class="seg-pills seg-compact" id="toggleBarMode" role="group" aria-label="Mode Chart Brand">
+                <button type="button" class="seg-btn active" data-val="count" aria-pressed="true">SKU</button>
+                <button type="button" class="seg-btn" data-val="avgPrice" aria-pressed="false">Harga</button>
+              </div>
+            </div>
+            <p class="card-desc" id="barChartDesc">10 brand dengan jumlah varian produk (SKU) terbanyak</p>
+          </div>
+          <div class="chart-wrap chart-wrap-bar" id="barChartWrap">
+            <div id="brandBarChart" class="bb-host" role="img" aria-label="Grafik Perbandingan Top 10 Brand"></div>
+            <div class="chart-empty" id="barEmpty">Tidak ada produk pada filter aktif.</div>
+          </div>
+        </article>
+
+        <!-- 2. TREN HARGA & DISTRIBUSI (Simple Smooth Area Spline L→R) -->
+        <article class="card card-solid-white card-top-fixed reveal-item" style="--delay: 180ms;">
+          <div class="card-head">
+            <div class="card-head-row">
+              <h2 class="card-title">Tren Harga &amp; Distribusi</h2>
+              <div class="seg-pills seg-compact" id="toggleLineMode" role="group" aria-label="Mode Chart Tren">
+                <button type="button" class="seg-btn active" data-val="priceBin" aria-pressed="true">Harga</button>
+                <button type="button" class="seg-btn" data-val="volume" aria-pressed="false">Volume</button>
+              </div>
+            </div>
+            <p class="card-desc" id="lineChartDesc">Sebaran kepadatan produk lintas rentang harga</p>
+          </div>
+
+          <div class="hero-metric" id="lineHeroBlock">
+            <span class="hero-value" id="lineHeroValue">0,0%</span>
+            <span class="hero-note" id="lineHeroNote">Memuat distribusi…</span>
+          </div>
+
+          <div class="chart-wrap chart-wrap-line" id="lineChartWrap">
+            <div id="trendLineChart" class="spline-host" role="img" aria-label="Kurva Tren Harga dan Distribusi"></div>
+            <div class="chart-empty" id="lineEmpty">Tidak ada produk pada filter aktif.</div>
+          </div>
+
+          <div class="mini-stats-list" id="lineSummaryList">
+            <div class="mini-stat-row">
+              <span class="label-dot"><span class="dot ls-dot-1" aria-hidden="true"></span><span id="lsLabel1">Rata-rata Harga</span></span>
+              <strong id="lsVal1">-</strong>
+            </div>
+            <div class="mini-stat-row">
+              <span class="label-dot"><span class="dot ls-dot-2" aria-hidden="true"></span><span id="lsLabel2">Median Harga</span></span>
+              <strong id="lsVal2">-</strong>
+            </div>
+            <div class="mini-stat-row">
+              <span class="label-dot"><span class="dot ls-dot-3" aria-hidden="true"></span><span id="lsLabel3">Harga Tertinggi</span></span>
+              <strong id="lsVal3">-</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. KOMPOSISI DATA (True 3D Glossy Pie Chart) -->
+        <article class="card card-obsidian orb-card card-pie-slot card-top-fixed reveal-item" style="--delay: 240ms;">
+          <div class="card-head">
+            <div class="card-head-row">
+              <h2 class="card-title">Komposisi Data</h2>
+              <div class="seg-pills seg-compact seg-pills-dark" id="togglePieMode" role="group" aria-label="Mode Chart Komposisi">
+                <button type="button" class="seg-btn active" data-val="gender" aria-pressed="true">Gender</button>
+                <button type="button" class="seg-btn" data-val="concentrate" aria-pressed="false">Tipe</button>
+                <button type="button" class="seg-btn" data-val="situation" aria-pressed="false">Waktu</button>
+              </div>
+            </div>
+            <p class="card-desc" id="pieChartDesc">Proporsi target gender pada dataset aktif</p>
+          </div>
+
+          <div class="chart-wrap chart-wrap-pie" id="pieChartWrap">
+            <div id="compositionPieChart" class="pie3d-host" role="img" aria-label="Diagram Pie 3D Glossy Komposisi Data Parfum"></div>
+            <div class="chart-empty chart-empty-dark" id="pieEmpty">Tidak ada data.</div>
+          </div>
+
+          <div class="pie-legend" id="pieLegendList"></div>
+        </article>
+      </section>
+
+      <!-- ROW 2: Sorotan Aroma (Top-to-Bottom Stagger) + KPI Strip & Volume Panel -->
+      <section class="bento-bottom" id="insight" aria-label="Sorotan Aroma dan KPI">
+        <!-- Bottom Left: Highlight Pill List -->
+        <article class="card card-solid-white card-bottom-fixed reveal-item" style="--delay: 300ms;">
+          <div class="card-head">
+            <div class="card-head-row">
+              <h2 class="card-title">Sorotan Aroma</h2>
+              <div class="seg-pills seg-compact" id="toggleListMode" role="group" aria-label="Mode Sorotan">
+                <button type="button" class="seg-btn active" data-val="notes" aria-pressed="true">Notes</button>
+                <button type="button" class="seg-btn" data-val="expensive" aria-pressed="false">Mahal</button>
+                <button type="button" class="seg-btn" data-val="value" aria-pressed="false">Hemat</button>
+              </div>
+            </div>
+            <p class="card-desc" id="listCardDesc">Klik note untuk langsung memfilter katalog</p>
+          </div>
+
+          <div class="pill-list-shell">
+            <div class="pill-list" id="highlightList"></div>
+            <div class="chart-empty" id="listEmpty">Tidak ada produk sesuai filter.</div>
+          </div>
+        </article>
+
+        <!-- Bottom Right: Combined KPI Strip + Glossy Ribbon Panel -->
+        <article class="card card-obsidian ribbon-card summary-combo card-bottom-fixed reveal-item" style="--delay: 360ms;">
+          <div class="kpi-strip">
+            <div class="kpi-item">
+              <div class="kpi-icon-circle" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /></svg>
+              </div>
+              <div class="kpi-meta">
+                <div class="kpi-label">Total SKU</div>
+                <div class="kpi-value" id="kpiSku">0</div>
+                <div class="kpi-sub" id="kpiSkuSub">100,0% dari 1.064 data</div>
+              </div>
+            </div>
+
+            <div class="kpi-item">
+              <div class="kpi-icon-circle alt" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /></svg>
+              </div>
+              <div class="kpi-meta">
+                <div class="kpi-label">Total Brand</div>
+                <div class="kpi-value" id="kpiBrand">0</div>
+                <div class="kpi-sub" id="kpiBrandSub">dari 134 brand total</div>
+              </div>
+            </div>
+
+            <div class="kpi-item">
+              <div class="kpi-icon-circle" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20" /><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>
+              </div>
+              <div class="kpi-meta">
+                <div class="kpi-label">Median Harga</div>
+                <div class="kpi-value" id="kpiMedian">Rp0</div>
+                <div class="kpi-sub" id="kpiMedianSub">Rata-rata Rp281 rb</div>
+              </div>
+            </div>
+
+            <div class="kpi-item">
+              <div class="kpi-icon-circle alt" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
+              </div>
+              <div class="kpi-meta">
+                <div class="kpi-label">Median / mL</div>
+                <div class="kpi-value" id="kpiPpm">Rp0</div>
+                <div class="kpi-sub" id="kpiPpmSub">Rata-rata botol 57,1 ml</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ribbon-inner">
+            <div class="situation-cards" id="situationBars"></div>
+
+            <div class="vol-panel">
+              <div class="vol-panel-head">
+                <strong>Sebaran Volume Botol</strong>
+                <span>Jumlah SKU per ukuran</span>
+              </div>
+              <div class="chart-wrap chart-wrap-vol" id="volChartWrap">
+                <div id="volumeBarChart" class="vol-host" role="img" aria-label="Grafik Sebaran Volume Botol"></div>
+                <div class="chart-empty chart-empty-dark" id="volEmpty">Tidak ada data.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ROW 3: Interactive Sortable Data Catalog -->
+      <section class="card card-glass card-table reveal-item" style="--delay: 420ms;" id="katalog" aria-label="Katalog Dataset Parfum">
+        <div class="table-toolbar">
+          <div class="table-head-text">
+            <h2 class="card-title">Katalog Dataset Parfum</h2>
+            <p class="card-desc" id="tableCountText">Klik baris untuk detail piramida notes</p>
+          </div>
+          <div class="table-actions">
+            <button type="button" class="btn-pill primary" id="exportCsvBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+              <span>Unduh CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="tableScrollWrap">
+          <table class="catalog-table">
+            <colgroup>
+              <col style="width: 260px" />
+              <col style="width: 190px" />
+              <col style="width: 136px" />
+              <col style="width: 122px" />
+              <col style="width: 148px" />
+              <col style="width: 102px" />
+              <col style="width: 132px" />
+              <col style="width: 124px" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th data-sort="p">Parfum<span class="sort-ind" aria-hidden="true">↕</span></th>
+                <th data-sort="b">Brand<span class="sort-ind" aria-hidden="true">↕</span></th>
+                <th data-sort="pr" class="sorted">Harga<span class="sort-ind" aria-hidden="true">▼</span></th>
+                <th data-sort="sz">Ukuran<span class="sort-ind" aria-hidden="true">↕</span></th>
+                <th data-sort="ppm">Harga/mL<span class="sort-ind" aria-hidden="true">↕</span></th>
+                <th data-sort="c">Tipe<span class="sort-ind" aria-hidden="true">↕</span></th>
+                <th data-sort="s">Situasi<span class="sort-ind" aria-hidden="true">↕</span></th>
+                <th data-sort="g">Gender<span class="sort-ind" aria-hidden="true">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="catalogBody"></tbody>
+          </table>
+          <div class="chart-empty" id="tableEmpty">Tidak ditemukan produk yang cocok dengan filter atau kata kunci pencarian.</div>
+        </div>
+
+        <div class="pagination">
+          <span class="page-info" id="pageInfo">Halaman 1/89</span>
+          <div class="table-actions">
+            <button type="button" class="btn-pill btn-page" id="prevPageBtn">Sebelumnya</button>
+            <button type="button" class="btn-pill btn-page" id="nextPageBtn">Berikutnya</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="dash-footer">
+        <span>Dibangun dengan HTML5, CSS Glassmorphism &amp; <strong>Custom SVG/CSS Motion Engine</strong></span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Detail Modal (Smooth Open & Close) -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-head-info">
+          <span class="tag tag-grey" id="modalId">HRMN-0001</span>
+          <h3 id="modalTitle" class="modal-title">Parfum</h3>
+          <p id="modalBrand" class="modal-brand">Brand</p>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Tutup detail">&times;</button>
+      </div>
+
+      <div class="modal-grid">
+        <div class="modal-stat">
+          <span>Harga</span>
+          <strong id="modalPrice">-</strong>
+          <small id="modalPriceDiff" class="modal-diff"></small>
+        </div>
+        <div class="modal-stat">
+          <span>Volume &amp; Tipe</span>
+          <strong id="modalSize">-</strong>
+        </div>
+        <div class="modal-stat">
+          <span>Efisiensi</span>
+          <strong id="modalPpm">-</strong>
+        </div>
+      </div>
+
+      <div class="notes-box">
+        <div class="note-row">
+          <span>Top Notes</span>
+          <p id="modalTopNotes">-</p>
+        </div>
+        <div class="note-row">
+          <span>Mid Notes</span>
+          <p id="modalMidNotes">-</p>
+        </div>
+        <div class="note-row">
+          <span>Base Notes</span>
+          <p id="modalBaseNotes">-</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Status Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Global Clamped Floating Glass Tooltip (tidak pernah terpotong overflow card) -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="data.js" defer></script>
+  <script src="charts.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
